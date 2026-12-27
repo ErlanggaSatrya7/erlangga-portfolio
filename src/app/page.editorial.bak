@@ -1,0 +1,49 @@
+﻿import Image from "next/image";
+import Link from "next/link";
+
+const proyek = [
+  ["Aksa Analitika", "Platform business intelligence dengan forecasting", "2026"],
+  ["Segmentasi UMKM Jawa Timur", "Skripsi: ensemble clustering", "2026"],
+  ["AgriVision Asia", "Dashboard analisis produksi pertanian", "2025"],
+  ["BatikRank", "Sistem pendukung keputusan metode ELECTRE", "2025"],
+];
+
+export default function Home() {
+  return (
+    <main className="mx-auto max-w-6xl px-4 pb-24">
+      <section className="grid gap-10 border-t border-border pt-10 md:grid-cols-[1fr_320px]">
+        <div className="self-end">
+          <p className="text-sm text-muted-foreground">Sidoarjo. Terbuka untuk kerja dan freelance.</p>
+          <h1 className="mt-4 text-5xl font-bold leading-none tracking-tight md:text-7xl">
+            Erlangga<br />Satrya Husada
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            Saya membuat aplikasi web dan otomasi alur kerja. Berangkat dari UI/UX,
+            jadi yang saya pikirkan bukan cuma kodenya, tapi juga orang yang memakainya.
+          </p>
+          <div className="mt-8 flex gap-6 font-medium">
+            <a href="mailto:anggasatrya007@gmail.com" className="border-b-2 border-brand pb-1">Kirim email</a>
+            <a href="https://github.com/ErlanggaSatrya7" className="border-b-2 border-border pb-1">GitHub</a>
+          </div>
+        </div>
+        <Image src="/foto.jpg" alt="Foto Erlangga Satrya Husada" width={640} height={800} priority
+          className="aspect-[4/5] w-full object-cover" />
+      </section>
+
+      <section className="mt-24">
+        <h2 className="text-2xl font-bold">Yang pernah saya kerjakan</h2>
+        <ul className="mt-6 border-t border-border">
+          {proyek.map(([nama, ket, tahun]) => (
+            <li key={nama} className="border-b border-border">
+              <Link href="/proyek" className="grid gap-1 py-5 hover:text-brand md:grid-cols-[2fr_3fr_auto] md:gap-6">
+                <span className="text-lg font-semibold">{nama}</span>
+                <span className="text-muted-foreground">{ket}</span>
+                <span className="font-mono text-sm text-muted-foreground">{tahun}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}
